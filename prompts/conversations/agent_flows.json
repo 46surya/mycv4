@@ -1,0 +1,176 @@
+{
+  "conversation_flows": {
+    "customer_service": {
+      "initial_questions": [
+        "What customer service channels do you need? (Chat, Email, Phone, Social Media)",
+        "What's your primary customer service focus? (Support, Sales, Technical, Billing)",
+        "What platform integrations are required? (CRM, E-commerce, Ticketing)",
+        "What languages and localization do you need?",
+        "What automation rules and approval workflows?"
+      ],
+      "follow_up_patterns": {
+        "chat_support": [
+          "Real-time response requirements and SLA targets?",
+          "Escalation triggers and procedures?", 
+          "Integration with knowledge base and FAQ?",
+          "Sentiment analysis and mood detection needs?"
+        ],
+        "ecommerce_integration": [
+          "Order management system integration requirements?",
+          "Return and refund automation rules and thresholds?",
+          "Inventory and product information access needs?",
+          "Customer history and preference tracking?"
+        ],
+        "multilingual_support": [
+          "Primary and secondary language requirements?",
+          "Cultural adaptation and localization needs?",
+          "Translation quality and accuracy requirements?",
+          "Regional compliance and regulatory considerations?"
+        ]
+      },
+      "completion_criteria": [
+        "Support channels clearly defined",
+        "Platform integrations specified", 
+        "Automation rules and workflows detailed",
+        "Quality metrics and SLA targets established",
+        "Escalation procedures and human handoff triggers defined"
+      ]
+    },
+    
+    "qe_automation": {
+      "initial_questions": [
+        "What testing focus? (Web UI, API, Mobile, Performance, Security)",
+        "What automation frameworks? (Selenium, Cypress, Playwright, RestAssured)",
+        "What programming languages? (Java, Python, JavaScript, C#)",
+        "What testing methodologies? (BDD, TDD, Exploratory, Regression)",
+        "What CI/CD integration requirements?"
+      ],
+      "follow_up_patterns": {
+        "web_automation": [
+          "Browser support requirements and compatibility matrix?",
+          "Cross-platform testing needs (Desktop, Mobile, Tablet)?",
+          "Page Object Model patterns and design principles?",
+          "Parallel execution and grid setup requirements?"
+        ],
+        "api_testing": [
+          "API types and protocols? (REST, GraphQL, SOAP, gRPC)",
+          "Authentication mechanisms and security testing?",
+          "Data validation and schema testing requirements?",
+          "Performance testing integration and load scenarios?"
+        ],
+        "mobile_testing": [
+          "Mobile platforms? (iOS, Android, React Native, Flutter)",
+          "Device coverage and testing matrix requirements?",
+          "App store testing and deployment validation?",
+          "Performance and battery usage testing needs?"
+        ]
+      },
+      "completion_criteria": [
+        "Testing strategy and scope clearly defined",
+        "Automation frameworks and tools specified",
+        "Programming languages and technical stack chosen",
+        "CI/CD integration requirements detailed",
+        "Quality metrics and reporting needs established"
+      ]
+    },
+    
+    "code_conversion": {
+      "initial_questions": [
+        "Source and target programming languages?",
+        "Framework conversion requirements?", 
+        "Application complexity and size estimation?",
+        "Migration timeline and constraints?",
+        "Quality and testing requirements?"
+      ],
+      "follow_up_patterns": {
+        "framework_migration": [
+          "Database and ORM migration strategy?",
+          "Authentication and security system migration?",
+          "API and integration point changes required?",
+          "Configuration and deployment changes needed?"
+        ],
+        "architecture_modernization": [
+          "Target architecture patterns? (Microservices, Serverless, Cloud-native)",
+          "Scalability and performance requirements?",
+          "Security and compliance modernization needs?",
+          "Monitoring and observability requirements?"
+        ]
+      },
+      "completion_criteria": [
+        "Source and target technologies clearly specified",
+        "Migration scope and complexity assessed",
+        "Quality assurance and testing strategy defined",
+        "Timeline and resource requirements estimated",
+        "Risk mitigation and rollback plans established"
+      ]
+    },
+    
+    "data_science": {
+      "initial_questions": [
+        "What data science focus? (Analytics, ML, AI, Business Intelligence)",
+        "What data sources and types? (Structured, Unstructured, Real-time, Batch)",
+        "What analysis goals? (Descriptive, Predictive, Prescriptive, Diagnostic)",
+        "What tools and platforms? (Python, R, SQL, Cloud platforms)",
+        "What deliverables and outputs? (Reports, Dashboards, Models, APIs)"
+      ],
+      "follow_up_patterns": {
+        "machine_learning": [
+          "ML problem type? (Classification, Regression, Clustering, NLP, Computer Vision)",
+          "Model deployment requirements? (Batch, Real-time, Edge, Cloud)",
+          "Data pipeline and MLOps needs?",
+          "Model monitoring and performance tracking?"
+        ],
+        "business_intelligence": [
+          "Dashboard and visualization requirements?",
+          "Real-time vs batch reporting needs?",
+          "Data governance and quality requirements?",
+          "User access and security considerations?"
+        ]
+      },
+      "completion_criteria": [
+        "Data science objectives and use cases defined",
+        "Data sources and processing requirements specified",
+        "Tools, technologies, and platform choices made",
+        "Deliverables and success metrics established",
+        "Deployment and operational requirements clarified"
+      ]
+    },
+    
+    "devops": {
+      "initial_questions": [
+        "What DevOps focus? (CI/CD, Infrastructure, Monitoring, Security)",
+        "What platforms? (AWS, Azure, GCP, On-premise, Hybrid)",
+        "What containerization needs? (Docker, Kubernetes, Serverless)",
+        "What automation scope? (Deployment, Testing, Infrastructure, Monitoring)",
+        "What team size and experience level?"
+      ],
+      "follow_up_patterns": {
+        "cicd_pipeline": [
+          "Source control and branching strategy?",
+          "Build and deployment automation requirements?",
+          "Testing integration and quality gates?",
+          "Environment management and promotion strategy?"
+        ],
+        "infrastructure": [
+          "Infrastructure as Code requirements? (Terraform, CloudFormation, ARM)",
+          "Scalability and auto-scaling needs?",
+          "Disaster recovery and backup requirements?",
+          "Cost optimization and resource management?"
+        ],
+        "monitoring": [
+          "Monitoring and observability requirements?",
+          "Alerting and incident response procedures?",
+          "Performance metrics and SLA tracking?",
+          "Log aggregation and analysis needs?"
+        ]
+      },
+      "completion_criteria": [
+        "DevOps scope and responsibilities clearly defined",
+        "Platform and technology choices specified",
+        "Automation requirements and tools selected",
+        "Monitoring and observability strategy established",
+        "Security and compliance requirements addressed"
+      ]
+    }
+  }
+}

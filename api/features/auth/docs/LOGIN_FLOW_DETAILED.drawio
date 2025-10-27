@@ -1,0 +1,233 @@
+<mxfile host="65bd71144e" pages="8">
+    <diagram name="Page-1: Complete Login Overview" id="page1">
+        <mxGraphModel dx="1391" dy="499" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1654" pageHeight="1169" math="0" shadow="0">
+            <root>
+                <mxCell id="0"/>
+                <mxCell id="1" parent="0"/>
+                <mxCell id="title-block" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#E1F5FE;strokeColor=#01579B;strokeWidth=3;" parent="1" vertex="1">
+                    <mxGeometry x="40" y="20" width="1574" height="100" as="geometry"/>
+                </mxCell>
+                <mxCell id="title-text" value="PHTN AI PLATFORM - LOGIN AUTHENTICATION SYSTEM" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=36;fontStyle=1;fontColor=#01579B;fontFamily=Helvetica;" parent="1" vertex="1">
+                    <mxGeometry x="140" y="35" width="1374" height="70" as="geometry"/>
+                </mxCell>
+                <mxCell id="subtitle" value="Complete Implementation Flow: Client → API → Database → Response" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=16;fontColor=#424242;fontFamily=Helvetica;" parent="1" vertex="1">
+                    <mxGeometry x="140" y="85" width="1374" height="25" as="geometry"/>
+                </mxCell>
+                <mxCell id="client-layer" value="CLIENT LAYER (Frontend / Mobile / API Consumer)" style="swimlane;whiteSpace=wrap;html=1;fontSize=16;fontStyle=1;fillColor=#E3F2FD;strokeColor=#1565C0;strokeWidth=3;startSize=40;" parent="1" vertex="1">
+                    <mxGeometry x="40" y="140" width="1574" height="180" as="geometry">
+                        <mxRectangle x="40" y="140" width="430" height="40" as="alternateBounds"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="client-user-input" value="&lt;b&gt;User Input&lt;/b&gt;&lt;br&gt;&lt;br&gt;Email: user@phtn.ai&lt;br&gt;Password: ********" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#BBDEFB;strokeColor=#1565C0;fontSize=13;align=center;" parent="client-layer" vertex="1">
+                    <mxGeometry x="40" y="60" width="200" height="90" as="geometry"/>
+                </mxCell>
+                <mxCell id="client-validation" value="&lt;b&gt;Client-Side Validation&lt;/b&gt;&lt;br&gt;&lt;br&gt;• Email format check&lt;br&gt;• Password length &gt;= 8&lt;br&gt;• Required fields present" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#90CAF9;strokeColor=#1565C0;fontSize=12;align=left;" parent="client-layer" vertex="1">
+                    <mxGeometry x="280" y="60" width="220" height="90" as="geometry"/>
+                </mxCell>
+                <mxCell id="client-request" value="&lt;b&gt;HTTP POST Request&lt;/b&gt;&lt;br&gt;&lt;br&gt;POST /api/v1/auth/user-login&lt;br&gt;Content-Type: application/json&lt;br&gt;&lt;br&gt;{&lt;br&gt;  &quot;email&quot;: &quot;user@phtn.ai&quot;,&lt;br&gt;  &quot;password&quot;: &quot;******&quot;&lt;br&gt;}" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#64B5F6;strokeColor=#1565C0;fontSize=11;align=left;fontFamily=Courier New;" parent="client-layer" vertex="1">
+                    <mxGeometry x="540" y="60" width="280" height="90" as="geometry"/>
+                </mxCell>
+                <mxCell id="client-loading" value="&lt;b&gt;Loading State&lt;/b&gt;&lt;br&gt;&lt;br&gt;• Show spinner&lt;br&gt;• Disable submit button&lt;br&gt;• Wait for response" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#90CAF9;strokeColor=#1565C0;fontSize=12;align=left;" parent="client-layer" vertex="1">
+                    <mxGeometry x="860" y="60" width="200" height="90" as="geometry"/>
+                </mxCell>
+                <mxCell id="client-response" value="&lt;b&gt;Response Handling&lt;/b&gt;&lt;br&gt;&lt;br&gt;✓ Success (200):&lt;br&gt;  Store JWT token&lt;br&gt;  Redirect to dashboard&lt;br&gt;&lt;br&gt;✗ Error (401/429):&lt;br&gt;  Show error message&lt;br&gt;  Allow retry" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#BBDEFB;strokeColor=#1565C0;fontSize=12;align=left;" parent="client-layer" vertex="1">
+                    <mxGeometry x="1100" y="60" width="230" height="90" as="geometry"/>
+                </mxCell>
+                <mxCell id="client-storage" value="&lt;b&gt;Token Storage&lt;/b&gt;&lt;br&gt;&lt;br&gt;localStorage.setItem(&lt;br&gt;  'access_token',&lt;br&gt;  response.access_token&lt;br&gt;)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#64B5F6;strokeColor=#1565C0;fontSize=11;align=left;fontFamily=Courier New;" parent="client-layer" vertex="1">
+                    <mxGeometry x="1370" y="60" width="180" height="90" as="geometry"/>
+                </mxCell>
+                <mxCell id="arrow-c1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=3;strokeColor=#1565C0;entryX=0;entryY=0.5;exitX=1;exitY=0.5;" parent="client-layer" source="client-user-input" target="client-validation" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="arrow-c2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=3;strokeColor=#1565C0;" parent="client-layer" source="client-validation" target="client-request" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="arrow-c3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=3;strokeColor=#1565C0;" parent="client-layer" source="client-request" target="client-loading" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="arrow-c4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=3;strokeColor=#1565C0;" parent="client-layer" source="client-loading" target="client-response" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="arrow-c5" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=3;strokeColor=#388E3C;" parent="client-layer" source="client-response" target="client-storage" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="gateway-layer" value="API GATEWAY / FASTAPI MIDDLEWARE" style="swimlane;whiteSpace=wrap;html=1;fontSize=16;fontStyle=1;fillColor=#F3E5F5;strokeColor=#6A1B9A;strokeWidth=3;startSize=40;" parent="1" vertex="1">
+                    <mxGeometry x="40" y="340" width="1574" height="180" as="geometry"/>
+                </mxCell>
+                <mxCell id="gw-receive" value="&lt;b&gt;Receive Request&lt;/b&gt;&lt;br&gt;&lt;br&gt;• Extract headers&lt;br&gt;• Parse body&lt;br&gt;• Generate request_id" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E1BEE7;strokeColor=#6A1B9A;fontSize=12;align=left;" parent="gateway-layer" vertex="1">
+                    <mxGeometry x="40" y="60" width="180" height="90" as="geometry"/>
+                </mxCell>
+                <mxCell id="gw-cors" value="&lt;b&gt;CORS Check&lt;/b&gt;&lt;br&gt;&lt;br&gt;• Verify origin&lt;br&gt;• Check methods&lt;br&gt;• Validate headers" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#CE93D8;strokeColor=#6A1B9A;fontSize=12;align=left;" parent="gateway-layer" vertex="1">
+                    <mxGeometry x="260" y="60" width="180" height="90" as="geometry"/>
+                </mxCell>
+                <mxCell id="gw-validate" value="&lt;b&gt;Pydantic Validation&lt;/b&gt;&lt;br&gt;&lt;br&gt;LoginRequest model:&lt;br&gt;• email: EmailStr (required)&lt;br&gt;• password: str (required)&lt;br&gt;&lt;br&gt;Auto-validation by FastAPI" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E1BEE7;strokeColor=#6A1B9A;fontSize=11;align=left;" parent="gateway-layer" vertex="1">
+                    <mxGeometry x="480" y="60" width="240" height="90" as="geometry"/>
+                </mxCell>
+                <mxCell id="gw-metadata" value="&lt;b&gt;Extract Metadata&lt;/b&gt;&lt;br&gt;&lt;br&gt;client_ip = get_client_identifier(request)&lt;br&gt;user_agent = request.headers.get('User-Agent')&lt;br&gt;timestamp = datetime.utcnow()&lt;br&gt;request_id = uuid.uuid4()" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#CE93D8;strokeColor=#6A1B9A;fontSize=10;align=left;fontFamily=Courier New;" parent="gateway-layer" vertex="1">
+                    <mxGeometry x="760" y="60" width="380" height="90" as="geometry"/>
+                </mxCell>
+                <mxCell id="gw-route" value="&lt;b&gt;Route to Handler&lt;/b&gt;&lt;br&gt;&lt;br&gt;async def login(&lt;br&gt;  request: Request,&lt;br&gt;  login_request: LoginRequest&lt;br&gt;)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E1BEE7;strokeColor=#6A1B9A;fontSize=11;align=left;fontFamily=Courier New;" parent="gateway-layer" vertex="1">
+                    <mxGeometry x="1180" y="60" width="280" height="90" as="geometry"/>
+                </mxCell>
+                <mxCell id="arrow-g1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=3;strokeColor=#6A1B9A;" parent="gateway-layer" source="gw-receive" target="gw-cors" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="arrow-g2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=3;strokeColor=#6A1B9A;" parent="gateway-layer" source="gw-cors" target="gw-validate" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="arrow-g3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=3;strokeColor=#6A1B9A;" parent="gateway-layer" source="gw-validate" target="gw-metadata" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="arrow-g4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=3;strokeColor=#6A1B9A;" parent="gateway-layer" source="gw-metadata" target="gw-route" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="login-layer" value="LOGIN FUNCTION - routes.py :: login()" style="swimlane;whiteSpace=wrap;html=1;fontSize=16;fontStyle=1;fillColor=#E8F5E9;strokeColor=#2E7D32;strokeWidth=3;startSize=40;" parent="1" vertex="1">
+                    <mxGeometry x="40" y="540" width="1574" height="500" as="geometry"/>
+                </mxCell>
+                <mxCell id="login-12steps-title" value="12-STEP AUTHENTICATION PROCESS" style="text;html=1;strokeColor=#2E7D32;fillColor=#C8E6C9;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=1;fontSize=14;fontStyle=1;" parent="login-layer" vertex="1">
+                    <mxGeometry x="40" y="60" width="1494" height="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="step1-box" value="&lt;b&gt;STEP 1&lt;/b&gt;&lt;br&gt;&lt;br&gt;Rate Limiting&lt;br&gt;check_login_rate_limit(&lt;br&gt;  request, email)&lt;br&gt;&lt;br&gt;Email: 5/15min&lt;br&gt;IP: 10/15min" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFCDD2;strokeColor=#C62828;fontSize=11;align=left;fontFamily=Courier New;" parent="login-layer" vertex="1">
+                    <mxGeometry x="40" y="110" width="180" height="120" as="geometry"/>
+                </mxCell>
+                <mxCell id="step2-box" value="&lt;b&gt;STEP 2&lt;/b&gt;&lt;br&gt;&lt;br&gt;Account Lockout&lt;br&gt;check_account_locked(&lt;br&gt;  conn, email)&lt;br&gt;&lt;br&gt;Query failed attempts&lt;br&gt;&gt;= 5 in 30 min?" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFE0B2;strokeColor=#E65100;fontSize=11;align=left;fontFamily=Courier New;" parent="login-layer" vertex="1">
+                    <mxGeometry x="250" y="110" width="180" height="120" as="geometry"/>
+                </mxCell>
+                <mxCell id="step3-box" value="&lt;b&gt;STEP 3&lt;/b&gt;&lt;br&gt;&lt;br&gt;User Lookup&lt;br&gt;_get_user_by_identifier(&lt;br&gt;  conn, email)&lt;br&gt;&lt;br&gt;4-table JOIN:&lt;br&gt;users + hierarchy" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF9C4;strokeColor=#F57F17;fontSize=11;align=left;fontFamily=Courier New;" parent="login-layer" vertex="1">
+                    <mxGeometry x="460" y="110" width="200" height="120" as="geometry"/>
+                </mxCell>
+                <mxCell id="step4-box" value="&lt;b&gt;STEP 4&lt;/b&gt;&lt;br&gt;&lt;br&gt;Password Verify&lt;br&gt;verify_password(&lt;br&gt;  plain_password,&lt;br&gt;  password_hash)&lt;br&gt;&lt;br&gt;Bcrypt comparison" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#C5E1A5;strokeColor=#558B2F;fontSize=11;align=left;fontFamily=Courier New;" parent="login-layer" vertex="1">
+                    <mxGeometry x="690" y="110" width="180" height="120" as="geometry"/>
+                </mxCell>
+                <mxCell id="step5-box" value="&lt;b&gt;STEP 5&lt;/b&gt;&lt;br&gt;&lt;br&gt;Get Roles&lt;br&gt;_get_user_roles(&lt;br&gt;  conn, user_id)&lt;br&gt;&lt;br&gt;UNION query:&lt;br&gt;direct + group" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#B3E5FC;strokeColor=#0277BD;fontSize=11;align=left;fontFamily=Courier New;" parent="login-layer" vertex="1">
+                    <mxGeometry x="40" y="250" width="180" height="120" as="geometry"/>
+                </mxCell>
+                <mxCell id="step6-box" value="&lt;b&gt;STEP 6&lt;/b&gt;&lt;br&gt;&lt;br&gt;Get Permissions&lt;br&gt;_get_user_permissions(&lt;br&gt;  conn, user_id)&lt;br&gt;&lt;br&gt;3-path UNION:&lt;br&gt;direct + role + group" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E1BEE7;strokeColor=#7B1FA2;fontSize=11;align=left;fontFamily=Courier New;" parent="login-layer" vertex="1">
+                    <mxGeometry x="250" y="250" width="200" height="120" as="geometry"/>
+                </mxCell>
+                <mxCell id="step7-box" value="&lt;b&gt;STEP 7&lt;/b&gt;&lt;br&gt;&lt;br&gt;Optimize Permissions&lt;br&gt;_optimize_permissions(&lt;br&gt;  base_permissions)&lt;br&gt;&lt;br&gt;Apply hierarchy:&lt;br&gt;MANAGE &gt; EDIT &gt; VIEW" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFCCBC;strokeColor=#D84315;fontSize=11;align=left;fontFamily=Courier New;" parent="login-layer" vertex="1">
+                    <mxGeometry x="480" y="250" width="200" height="120" as="geometry"/>
+                </mxCell>
+                <mxCell id="step8-box" value="&lt;b&gt;STEP 8&lt;/b&gt;&lt;br&gt;&lt;br&gt;Create JWT Payload&lt;br&gt;_create_jwt_payload(&lt;br&gt;  user_record,&lt;br&gt;  roles,&lt;br&gt;  permissions)&lt;br&gt;&lt;br&gt;15 fields mapped" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DCEDC8;strokeColor=#689F38;fontSize=11;align=left;fontFamily=Courier New;" parent="login-layer" vertex="1">
+                    <mxGeometry x="710" y="250" width="200" height="120" as="geometry"/>
+                </mxCell>
+                <mxCell id="step9-box" value="&lt;b&gt;STEP 9&lt;/b&gt;&lt;br&gt;&lt;br&gt;Generate JWT Token&lt;br&gt;create_jwt_token(&lt;br&gt;  jwt_payload,&lt;br&gt;  token_expiration)&lt;br&gt;&lt;br&gt;Sign with secret key" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F0F4C3;strokeColor=#9E9D24;fontSize=11;align=left;fontFamily=Courier New;" parent="login-layer" vertex="1">
+                    <mxGeometry x="940" y="110" width="200" height="120" as="geometry"/>
+                </mxCell>
+                <mxCell id="step10-box" value="&lt;b&gt;STEP 10&lt;/b&gt;&lt;br&gt;&lt;br&gt;Store Session&lt;br&gt;store_session(&lt;br&gt;  conn, session_id,&lt;br&gt;  user_id, token,&lt;br&gt;  expires_at, ip)&lt;br&gt;&lt;br&gt;DB: phtnai_user_sessions" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#BBDEFB;strokeColor=#1976D2;fontSize=11;align=left;fontFamily=Courier New;" parent="login-layer" vertex="1">
+                    <mxGeometry x="1170" y="110" width="200" height="120" as="geometry"/>
+                </mxCell>
+                <mxCell id="step11-box" value="&lt;b&gt;STEP 11&lt;/b&gt;&lt;br&gt;&lt;br&gt;Track Success&lt;br&gt;track_successful_login(&lt;br&gt;  conn, user_id,&lt;br&gt;  email, ip,&lt;br&gt;  user_agent,&lt;br&gt;  session_id)&lt;br&gt;&lt;br&gt;Audit log entry" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#C8E6C9;strokeColor=#388E3C;fontSize=11;align=left;fontFamily=Courier New;" parent="login-layer" vertex="1">
+                    <mxGeometry x="940" y="250" width="200" height="120" as="geometry"/>
+                </mxCell>
+                <mxCell id="step12-box" value="&lt;b&gt;STEP 12&lt;/b&gt;&lt;br&gt;&lt;br&gt;Build Response&lt;br&gt;_build_login_response(&lt;br&gt;  session_id,&lt;br&gt;  access_token,&lt;br&gt;  user_record,&lt;br&gt;  roles,&lt;br&gt;  permissions)&lt;br&gt;&lt;br&gt;LoginSuccessResponse" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#A5D6A7;strokeColor=#2E7D32;fontSize=11;align=left;fontFamily=Courier New;" parent="login-layer" vertex="1">
+                    <mxGeometry x="1170" y="250" width="200" height="120" as="geometry"/>
+                </mxCell>
+                <mxCell id="arrow-s1-2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#388E3C;" parent="login-layer" source="step1-box" target="step2-box" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="arrow-s2-3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#388E3C;" parent="login-layer" source="step2-box" target="step3-box" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="arrow-s3-4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#388E3C;" parent="login-layer" source="step3-box" target="step4-box" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="arrow-s4-5" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#388E3C;" parent="login-layer" source="step4-box" target="step5-box" edge="1">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="780" y="240"/>
+                            <mxPoint x="130" y="240"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="arrow-s5-6" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#388E3C;" parent="login-layer" source="step5-box" target="step6-box" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="arrow-s6-7" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#388E3C;" parent="login-layer" source="step6-box" target="step7-box" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="arrow-s7-8" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#388E3C;" parent="login-layer" source="step7-box" target="step8-box" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="arrow-s8-9" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#388E3C;" parent="login-layer" source="step8-box" target="step9-box" edge="1">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="810" y="240"/>
+                            <mxPoint x="1040" y="240"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="arrow-s9-10" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#388E3C;" parent="login-layer" source="step9-box" target="step10-box" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="arrow-s10-11" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#388E3C;" parent="login-layer" source="step10-box" target="step11-box" edge="1">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="1270" y="240"/>
+                            <mxPoint x="1040" y="240"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="arrow-s11-12" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#388E3C;" parent="login-layer" source="step11-box" target="step12-box" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="login-success" value="✓ LOGIN SUCCESS&#10;Return HTTP 200&#10;LoginSuccessResponse" style="ellipse;whiteSpace=wrap;html=1;fillColor=#A5D6A7;strokeColor=#2E7D32;fontSize=14;fontStyle=1;" parent="login-layer" vertex="1">
+                    <mxGeometry x="680" y="390" width="200" height="80" as="geometry"/>
+                </mxCell>
+                <mxCell id="arrow-final" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=4;strokeColor=#2E7D32;" parent="login-layer" source="step12-box" target="login-success" edge="1">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="1270" y="430"/>
+                            <mxPoint x="780" y="430"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="connect-client-gateway" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=4;strokeColor=#1565C0;" parent="1" source="client-request" target="gw-receive" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="connect-gateway-login" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=4;strokeColor=#6A1B9A;" parent="1" source="gw-route" target="step1-box" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="legend-container" value="LEGEND" style="swimlane;whiteSpace=wrap;html=1;fontSize=14;fontStyle=1;fillColor=#FFF9C4;strokeColor=#F57F17;strokeWidth=2;" parent="1" vertex="1">
+                    <mxGeometry x="40" y="1060" width="760" height="90" as="geometry"/>
+                </mxCell>
+                <mxCell id="legend-1" value="Blue = Client" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#BBDEFB;strokeColor=#1565C0;fontSize=11;" parent="legend-container" vertex="1">
+                    <mxGeometry x="20" y="35" width="100" height="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="legend-2" value="Purple = Gateway" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E1BEE7;strokeColor=#6A1B9A;fontSize=11;" parent="legend-container" vertex="1">
+                    <mxGeometry x="140" y="35" width="110" height="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="legend-3" value="Green = Login" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#C8E6C9;strokeColor=#388E3C;fontSize=11;" parent="legend-container" vertex="1">
+                    <mxGeometry x="270" y="35" width="100" height="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="legend-4" value="Red = Rate Limit" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFCDD2;strokeColor=#C62828;fontSize=11;" parent="legend-container" vertex="1">
+                    <mxGeometry x="390" y="35" width="110" height="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="legend-5" value="Orange = Lockout" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFE0B2;strokeColor=#E65100;fontSize=11;" parent="legend-container" vertex="1">
+                    <mxGeometry x="520" y="35" width="110" height="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="legend-6" value="Yellow = DB Query" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF9C4;strokeColor=#F57F17;fontSize=11;" parent="legend-container" vertex="1">
+                    <mxGeometry x="650" y="35" width="100" height="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="metrics-container" value="PERFORMANCE METRICS" style="swimlane;whiteSpace=wrap;html=1;fontSize=14;fontStyle=1;fillColor=#E8F5E9;strokeColor=#2E7D32;strokeWidth=2;" parent="1" vertex="1">
+                    <mxGeometry x="820" y="1060" width="794" height="90" as="geometry"/>
+                </mxCell>
+                <mxCell id="metric-success" value="&lt;b&gt;Successful Login:&lt;/b&gt;&lt;br&gt;7 DB queries&lt;br&gt;~150-200ms" style="text;html=1;strokeColor=#388E3C;fillColor=#C8E6C9;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=1;fontSize=11;" parent="metrics-container" vertex="1">
+                    <mxGeometry x="20" y="35" width="120" height="45" as="geometry"/>
+                </mxCell>
+                <mxCell id="metric-failed" value="&lt;b&gt;Failed Login:&lt;/b&gt;&lt;br&gt;2-3 DB queries&lt;br&gt;~120ms" style="text;html=1;strokeColor=#C62828;fillColor=#FFCDD2;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=1;fontSize=11;" parent="metrics-container" vertex="1">
+                    <mxGeometry x="160" y="35" width="120" height="45" as="geometry"/>
+                </mxCell>
+                <mxCell id="metric-ratelimit" value="&lt;b&gt;Rate Limited:&lt;/b&gt;&lt;br&gt;0 DB queries&lt;br&gt;~5ms" style="text;html=1;strokeColor=#E65100;fillColor=#FFE0B2;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=1;fontSize=11;" parent="metrics-container" vertex="1">
+                    <mxGeometry x="300" y="35" width="120" height="45" as="geometry"/>
+                </mxCell>
+                <mxCell id="metric-bcrypt" value="&lt;b&gt;Bcrypt Verify:&lt;/b&gt;&lt;br&gt;Work factor 12&lt;br&gt;~100ms" style="text;html=1;strokeColor=#558B2F;fillColor=#C5E1A5;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=1;fontSize=11;" parent="metrics-container" vertex="1">
+                    <mxGeometry x="440" y="35" width="120" height="45" as="geometry"/>
+                </mxCell>
+                <mxCell id="metric-jwt" value="&lt;b&gt;JWT Generation:&lt;/b&gt;&lt;br&gt;HS256 signing&lt;br&gt;~5ms" style="text;html=1;strokeColor=#9E9D24;fillColor=#F0F4C3;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=1;fontSize=11;" parent="metrics-container" vertex="1">
+                    <mxGeometry x="580" y="35" width="120" height="45" as="geometry"/>
+                </mxCell>
+            </root>
+        </mxGraphModel>
+    </diagram>
+</mxfile>

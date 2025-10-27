@@ -1,0 +1,26 @@
+@url = https://api.openai.com
+@contentType: = application/json
+@OPENAI_API_KEY: = Bearer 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
+
+#https://platform.openai.com/docs/api-reference/usage/costs
+
+
+# GET completions
+# @name GetCompletions
+# @description Get a list of completion objects.
+GET {{url}}/v1/organization/usage/completions?start_time={{$timestamp}} HTTP/1.1
+Authorization: {{OPENAI_API_KEY:}}
+Content-Type: {{contentType:}}
+
+
+# POST embeddings
+# @name POSTEmbeddings
+# @description POST usage embedding object.
+POST {{url}}/v1/embeddings?start_time={{$timestamp}}&limit=1 HTTP/1.1
+Authorization: {{OPENAI_API_KEY:}}
+Content-Type: {{contentType:}}
+
+{
+    "input": "The food was delicious and the waiter",
+    "model": "text-embedding-ada-002",
+}

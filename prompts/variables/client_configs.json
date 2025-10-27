@@ -1,0 +1,112 @@
+{
+  "client_configurations": {
+    "ecommerce_client": {
+      "industry": "E-commerce",
+      "domain": "Retail Technology",
+      "deployment": "AWS Cloud",
+      "primary_platforms": ["Shopify", "Magento", "WooCommerce"],
+      "compliance": ["PCI DSS", "GDPR", "CCPA"],
+      "languages": ["English", "Spanish", "French"],
+      "support_channels": ["chat", "email", "social_media"],
+      "automation_level": "high",
+      "agent_preferences": {
+        "customer_service": {
+          "response_time_targets": {"chat": "30s", "email": "2h"},
+          "escalation_rules": "tier_based",
+          "automation_rules": ["auto_returns_under_$50", "auto_refunds_defective"]
+        },
+        "qe_automation": {
+          "frameworks": ["Selenium", "Cypress", "RestAssured"],
+          "languages": ["Java", "JavaScript"],
+          "ci_cd": ["Jenkins", "GitLab"]
+        }
+      }
+    },
+    "fintech_client": {
+      "industry": "Financial Services",
+      "domain": "FinTech",
+      "deployment": "Azure Cloud",
+      "compliance": ["PCI DSS", "SOX", "Basel III", "MiFID II", "GDPR"],
+      "security_level": "maximum",
+      "languages": ["English"],
+      "agent_preferences": {
+        "risk_analysis": {
+          "real_time_monitoring": true,
+          "fraud_detection": "advanced",
+          "compliance_automation": "strict"
+        },
+        "customer_service": {
+          "security_verification": "multi_factor",
+          "data_privacy": "strict",
+          "audit_trail": "comprehensive"
+        }
+      }
+    },
+    "healthcare_client": {
+      "industry": "Healthcare",
+      "domain": "Health Technology",
+      "deployment": "Private Cloud",
+      "compliance": ["HIPAA", "FDA", "GDPR", "21 CFR Part 11"],
+      "security_level": "maximum",
+      "data_privacy": "strict",
+      "agent_preferences": {
+        "clinical_data": {
+          "privacy_requirements": "HIPAA_compliant",
+          "audit_requirements": "comprehensive",
+          "integration_standards": ["HL7 FHIR", "DICOM"]
+        },
+        "customer_service": {
+          "patient_privacy": "strict",
+          "medical_terminology": "required",
+          "escalation_protocols": "clinical_staff"
+        }
+      }
+    },
+    "manufacturing_client": {
+      "industry": "Manufacturing",
+      "domain": "Industrial Technology", 
+      "deployment": "Hybrid Cloud",
+      "compliance": ["ISO 9001", "Six Sigma", "OSHA", "Environmental"],
+      "agent_preferences": {
+        "iot_integration": {
+          "sensor_types": ["temperature", "pressure", "vibration"],
+          "real_time_monitoring": true,
+          "predictive_maintenance": "advanced"
+        },
+        "quality_control": {
+          "standards": ["ISO 9001", "Six Sigma"],
+          "automation_level": "high",
+          "reporting": "real_time"
+        }
+      }
+    },
+    "default_client": {
+      "industry": "Technology",
+      "domain": "General Enterprise",
+      "deployment": "Cloud",
+      "compliance": ["GDPR"],
+      "languages": ["English"],
+      "agent_preferences": {
+        "general": {
+          "complexity": "medium",
+          "automation_level": "medium",
+          "integration_requirements": "standard"
+        }
+      }
+    }
+  },
+  "template_variables": {
+    "platform_constants": {
+      "platform_name": "PHTN Agent Management Platform",
+      "platform_version": "1.0.0",
+      "support_contact": "support@phtn.ai",
+      "documentation_url": "https://docs.phtn.ai"
+    },
+    "conversation_variables": {
+      "timestamp": "dynamic",
+      "conversation_id": "dynamic", 
+      "user_id": "dynamic",
+      "session_context": "dynamic"
+    }
+  }
+}

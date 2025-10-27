@@ -1,0 +1,88 @@
+### TechOps API Test Endpoints
+### Base URL: http://127.0.0.1:8080
+
+###############################################################################
+# 1. TechOps Dashboard Metrics (POST)
+###############################################################################
+
+POST http://127.0.0.1:8080/api/v1/dashboard/techOps
+Content-Type: application/json
+
+{
+    "agents": "All Agents",
+    "startDate": 1760511937,
+    "endDate": 1760598337,
+    "dateRange": "Last 24 Hours",
+    "dataView": "model"
+}
+
+###############################################################################
+# 2. TechOps Traces Table with Pagination (POST)
+###############################################################################
+
+POST http://127.0.0.1:8080/api/v1/dashboard/tracesTable
+Content-Type: application/json
+
+{
+    "agents": "All Agents",
+    "startDate": 1760511937,
+    "endDate": 1760598337,
+    "dateRange": "Last 24 Hours",
+    "dataView": "table",
+    "offset": 0,
+    "pageSize": 25
+}
+
+###############################################################################
+# 3. Get Trace Thread Details (POST)
+###############################################################################
+
+POST http://127.0.0.1:8080/api/v1/dashboard/techOps/traces
+Content-Type: application/json
+
+{
+    "traceId": "your_trace_id_here"
+}
+
+###############################################################################
+# 4. Get TechOps Filters (GET)
+###############################################################################
+
+GET http://127.0.0.1:8080/api/v1/dashboard/techOpsFilters
+
+###############################################################################
+# 5. Health Check (GET)
+###############################################################################
+
+GET http://127.0.0.1:8080/api/v1/health
+
+###############################################################################
+# 6. Root Endpoint (GET)
+###############################################################################
+
+GET http://127.0.0.1:8080/api/v1/
+
+###############################################################################
+# ALTERNATIVE: Using current timestamp (for testing)
+###############################################################################
+
+POST http://127.0.0.1:8080/api/v1/dashboard/techOps
+Content-Type: application/json
+
+{
+    "agents": "All Agents",
+    "startDate": 1729155600,
+    "endDate": 1729242000,
+    "dateRange": "Last 24 Hours",
+    "dataView": "model"
+}
+
+###############################################################################
+# NOTES:
+# - startDate and endDate are Unix timestamps (seconds since epoch)
+# - To convert: 1760511937 = Thu Jan 15 2026
+# - Current time calculator: https://www.epochconverter.com/
+# - For Last 24 Hours: endDate = now, startDate = now - 86400
+###############################################################################
+
+

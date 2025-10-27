@@ -1,0 +1,96 @@
+"""
+Database connection utilities for authentication and tenant management
+"""
+
+import asyncpg
+import os
+from typing import Optional
+
+# Global database pool instance
+_db_pool: Optional[asyncpg.Pool] = None
+
+
+async def get_db_connection():
+    """
+    Get single database connection for authentication operations.
+
+    Note: For production use, prefer get_db_pool() for connection pooling.
+    """
+    # Load development environment configuration
+    from dotenv import load_dotenv
+    load_dotenv('config/development.env', override=True)
+    
+    # In production, use connection pooling
+    return await asyncpg.connect(
+        host=os.getenv("DB_HOST", "localhost"),
+        port=int(os.getenv("DB_PORT", "5432")),
+        user=os.getenv("DB_USER", "postgres"),
+        password=os.getenv("DB_PASSWORD", "postgres"),
+        database=os.getenv("DB_NAME", "phtnai_platform_db")
+        # password=os.getenv("DB_PASSWORD", "balaji"),
+        # database=os.getenv("DB_NAME", "postgres")
+    )
+
+
+async def create_db_pool() -> asyncpg.Pool:
+    """
+    Create database connection pool.
+
+    This should be called during application startup.
+
+    Returns:
+        asyncpg.Pool: Database connection pool
+    """
+    # Load development environment configuration
+    from dotenv import load_dotenv
+    load_dotenv('config/development.env', override=True)
+    
+    return await asyncpg.create_pool(
+        host=os.getenv("DB_HOST", "localhost"),
+        port=int(os.getenv("DB_PORT", "5432")),
+        user=os.getenv("DB_USER", "postgres"),
+        password=os.getenv("DB_PASSWORD", "postgres"),
+        database=os.getenv("DB_NAME", "phtnai_platform_db"),
+        min_size=int(os.getenv("DATABASE_POOL_MIN_SIZE", "5")),
+        max_size=int(os.getenv("DATABASE_POOL_SIZE", "20")),
+        command_timeout=int(os.getenv("DATABASE_POOL_TIMEOUT", "30"))
+    )
+
+
+async def init_db_pool():
+    """Initialize global database pool."""
+    global _db_pool
+    if _db_pool is None:
+        _db_pool = await create_db_pool()
+    return _db_pool
+
+
+async def close_db_pool():
+    """Close global database pool."""
+    global _db_pool
+    if _db_pool is not None:
+        await _db_pool.close()
+        _db_pool = None
+
+
+async def get_db_pool() -> asyncpg.Pool:
+    """
+    Get database connection pool for tenant management operations.
+
+    This is a FastAPI dependency that can be used in route handlers.
+    If the pool doesn't exist, it will be created.
+
+    Usage:
+        @router.get("/")
+        async def my_route(db_pool: asyncpg.Pool = Depends(get_db_pool)):
+            async with db_pool.acquire() as conn:
+                result = await conn.fetchrow("SELECT 1")
+
+    Returns:
+        asyncpg.Pool: Database connection pool
+    """
+    global _db_pool
+    if _db_pool is None:
+        _db_pool = await create_db_pool()
+    return _db_pool
+

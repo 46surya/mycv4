@@ -1,0 +1,58 @@
+[tool.pytest.ini_options]
+# Pytest configuration for External Authentication Tests
+
+# Test discovery
+python_files = test_*.py
+python_classes = Test*
+python_functions = test_*
+testpaths = ["tests"]
+
+# Async support
+asyncio_mode = "auto"
+
+# Markers
+markers = [
+    "integration: Integration tests (require test database)",
+    "performance: Performance tests",
+    "slow: Slow running tests",
+    "unit: Unit tests (default)"
+]
+
+# Coverage options
+addopts = """
+    --verbose
+    --strict-markers
+    --tb=short
+    --disable-warnings
+    -ra
+"""
+
+# Coverage settings
+[tool.coverage.run]
+source = ["api/features/auth"]
+omit = [
+    "*/tests/*",
+    "*/test_*.py",
+    "*/__pycache__/*",
+    "*/migrations/*",
+    "*/.venv/*"
+]
+
+[tool.coverage.report]
+precision = 2
+show_missing = true
+skip_covered = false
+exclude_lines = [
+    "pragma: no cover",
+    "def __repr__",
+    "raise AssertionError",
+    "raise NotImplementedError",
+    "if __name__ == .__main__.:",
+    "if TYPE_CHECKING:",
+    "class .*\\bProtocol\\):",
+    "@(abc\\.)?abstractmethod"
+]
+
+[tool.coverage.html]
+directory = "htmlcov"
+

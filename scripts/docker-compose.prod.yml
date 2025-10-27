@@ -1,0 +1,44 @@
+# Production environment configuration
+# Use with: docker-compose -f docker-compose.yml -f docker-compose.prod.yml up
+
+version: '3.8'
+
+services:
+  alm-orchestrator:
+    environment:
+      - ENVIRONMENT=production
+      - LOG_LEVEL=INFO
+      - WORKER_COUNT=20
+      - MAX_CONCURRENT_TASKS=500
+    deploy:
+      resources:
+        limits:
+          memory: 2G
+          cpus: '2.0'
+        reservations:
+          memory: 1G
+          cpus: '1.0'
+      restart_policy:
+        condition: on-failure
+        delay: 5s
+        max_attempts: 3
+
+  redis:
+    deploy:
+      resources:
+        limits:
+          memory: 1G
+          cpus: '1.0'
+        reservations:
+          memory: 512M
+          cpus: '0.5'
+
+  # Enable monitoring stack for production
+  prometheus:
+    profiles: []  # Remove profile to enable by default
+
+  grafana:
+    profiles: []  # Remove profile to enable by default
+
+  nginx:
+    profiles: []  # Remove profile to enable by default
