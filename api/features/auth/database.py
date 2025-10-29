@@ -16,12 +16,16 @@ async def get_db_connection():
 
     Note: For production use, prefer get_db_pool() for connection pooling.
     """
-    # Load development environment configuration
-    from dotenv import load_dotenv
-    load_dotenv('config/development.env', override=True)
-    
-    # Check for DATABASE_URL first (Replit/production), then fall back to individual variables
+    # Load development environment configuration only if DATABASE_URL is not set
     database_url = os.getenv("DATABASE_URL")
+    if not database_url:
+        from dotenv import load_dotenv
+        env_file = 'config/development.env'
+        if os.path.exists(env_file):
+            load_dotenv(env_file)
+        database_url = os.getenv("DATABASE_URL")
+    
+    # Use DATABASE_URL if available
     if database_url:
         return await asyncpg.connect(database_url)
     
@@ -44,12 +48,16 @@ async def create_db_pool() -> asyncpg.Pool:
     Returns:
         asyncpg.Pool: Database connection pool
     """
-    # Load development environment configuration
-    from dotenv import load_dotenv
-    load_dotenv('config/development.env', override=True)
-    
-    # Check for DATABASE_URL first (Replit/production), then fall back to individual variables
+    # Load development environment configuration only if DATABASE_URL is not set
     database_url = os.getenv("DATABASE_URL")
+    if not database_url:
+        from dotenv import load_dotenv
+        env_file = 'config/development.env'
+        if os.path.exists(env_file):
+            load_dotenv(env_file)
+        database_url = os.getenv("DATABASE_URL")
+    
+    # Use DATABASE_URL if available
     if database_url:
         return await asyncpg.create_pool(
             database_url,

@@ -17,24 +17,39 @@ costs_url = "https://api.openai.com/v1/organization/costs"
 
 admin_api_key = os.getenv("OPENAI_API_KEY_ADMIN")
 api_key = os.getenv("OPENAI_API_KEY")
+
+# Track if OpenAI features are enabled
+OPENAI_ENABLED = bool(admin_api_key and api_key)
+
 if not admin_api_key:
     logger.warning("OPENAI_API_KEY_ADMIN not found in environment variables. OpenAI features will be disabled.")
-    admin_api_key = None
 
 if not api_key:
     logger.warning("OPENAI_API_KEY not found in environment variables. OpenAI features will be disabled.")
-    api_key = None
 
+# Only create headers if keys are available
 admin_headers = {
-    "Authorization": f"Bearer {admin_api_key}",
+    "Authorization": f"Bearer {admin_api_key}" if admin_api_key else None,
     "Content-Type": "application/json"
-}
+} if admin_api_key else None
+
 api_headers = {
-    "Authorization": f"Bearer {api_key}",
+    "Authorization": f"Bearer {api_key}" if api_key else None,
     "Content-Type": "application/json"
-}
+} if api_key else None
+
+def _check_openai_enabled():
+    """Check if OpenAI is enabled, raise informative error if not."""
+    if not OPENAI_ENABLED:
+        error_msg = "OpenAI features are disabled. Please set OPENAI_API_KEY_ADMIN and OPENAI_API_KEY environment variables."
+        logger.error(error_msg)
+        return json.dumps({"error": error_msg, "enabled": False})
 
 def fetch_completions_usage(start_ts, end_ts):
+    if not OPENAI_ENABLED:
+        logger.warning("OpenAI features are disabled, returning empty data")
+        return []
+    
     start_date = datetime.fromtimestamp(start_ts)
     end_date = datetime.fromtimestamp(end_ts)
         
@@ -80,6 +95,10 @@ def percentage_calc_total_spend(start_ts, end_ts):
     Calculates previous period spend for percentage comparison.
     Handles large date ranges by splitting into chunks.
     """
+    if not OPENAI_ENABLED:
+        logger.warning("OpenAI features are disabled, returning empty data")
+        return {"data": []}, []
+    
     try:
         start_date = datetime.fromtimestamp(start_ts)
         end_date = datetime.fromtimestamp(end_ts)
@@ -160,6 +179,9 @@ def openai_service(start_date, end_date):
     Returns:
         Tuple (cost_response_json: str, completions_response_json: list, percentage_cost_json: str, percentage_completion: list)
     """
+    disabled_response = _check_openai_enabled()
+    if disabled_response:
+        return disabled_response, [], disabled_response, []
     
     # Calculate total days
     start_datetime = datetime.fromtimestamp(start_date)
