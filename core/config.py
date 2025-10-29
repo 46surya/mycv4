@@ -164,13 +164,13 @@ class Settings(BaseSettings):
     
     # Basic app settings
     app_name: str = Field("PHTN AI Middleware Core", env="APP_NAME")
-    environment: str = Field("production", env="ENVIRONMENT")
-    debug: bool = Field(False, env="DEBUG")
+    environment: str = Field("development", env="ENVIRONMENT")
+    debug: bool = Field(True, env="DEBUG")
     service_version: str = Field("1.0.0", env="SERVICE_VERSION")
     
     # Server settings
     host: str = Field("0.0.0.0", env="HOST")
-    port: int = Field(3000, env="PORT")
+    port: int = Field(5000, env="PORT")
     
     # Logging
     log_level: str = Field("INFO", env="LOG_LEVEL")
@@ -178,10 +178,10 @@ class Settings(BaseSettings):
     log_file: Optional[str] = Field(None, env="LOG_FILE")
     
     # Feature flags
-    enable_auth: bool = Field(True, env="ENABLE_AUTH")
-    enable_rate_limiting: bool = Field(True, env="ENABLE_RATE_LIMITING")
+    enable_auth: bool = Field(False, env="ENABLE_AUTH")
+    enable_rate_limiting: bool = Field(False, env="ENABLE_RATE_LIMITING")
     enable_compression: bool = Field(True, env="ENABLE_COMPRESSION")
-    enable_api_docs: bool = Field(False, env="ENABLE_API_DOCS")
+    enable_api_docs: bool = Field(True, env="ENABLE_API_DOCS")
     
     # Nested settings
     azure_keyvault: AzureKeyVaultSettings = Field(default_factory=AzureKeyVaultSettings)

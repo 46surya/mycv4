@@ -20,15 +20,18 @@ async def get_db_connection():
     from dotenv import load_dotenv
     load_dotenv('config/development.env', override=True)
     
-    # In production, use connection pooling
+    # Check for DATABASE_URL first (Replit/production), then fall back to individual variables
+    database_url = os.getenv("DATABASE_URL")
+    if database_url:
+        return await asyncpg.connect(database_url)
+    
+    # Fallback to individual environment variables
     return await asyncpg.connect(
         host=os.getenv("DB_HOST", "localhost"),
         port=int(os.getenv("DB_PORT", "5432")),
         user=os.getenv("DB_USER", "postgres"),
         password=os.getenv("DB_PASSWORD", "postgres"),
         database=os.getenv("DB_NAME", "phtnai_platform_db")
-        # password=os.getenv("DB_PASSWORD", "balaji"),
-        # database=os.getenv("DB_NAME", "postgres")
     )
 
 
@@ -45,6 +48,17 @@ async def create_db_pool() -> asyncpg.Pool:
     from dotenv import load_dotenv
     load_dotenv('config/development.env', override=True)
     
+    # Check for DATABASE_URL first (Replit/production), then fall back to individual variables
+    database_url = os.getenv("DATABASE_URL")
+    if database_url:
+        return await asyncpg.create_pool(
+            database_url,
+            min_size=int(os.getenv("DATABASE_POOL_MIN_SIZE", "5")),
+            max_size=int(os.getenv("DATABASE_POOL_SIZE", "20")),
+            command_timeout=int(os.getenv("DATABASE_POOL_TIMEOUT", "30"))
+        )
+    
+    # Fallback to individual environment variables
     return await asyncpg.create_pool(
         host=os.getenv("DB_HOST", "localhost"),
         port=int(os.getenv("DB_PORT", "5432")),

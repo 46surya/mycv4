@@ -18,12 +18,12 @@ costs_url = "https://api.openai.com/v1/organization/costs"
 admin_api_key = os.getenv("OPENAI_API_KEY_ADMIN")
 api_key = os.getenv("OPENAI_API_KEY")
 if not admin_api_key:
-    logger.error("OPENAI_API_KEY_ADMIN not found in environment variables.")
-    raise EnvironmentError("Missing OPENAI_API_KEY_ADMIN")
+    logger.warning("OPENAI_API_KEY_ADMIN not found in environment variables. OpenAI features will be disabled.")
+    admin_api_key = None
 
 if not api_key:
-    logger.error("OPENAI_API_KEY not found in environment variables.")
-    raise EnvironmentError("Missing OPENAI_API_KEY")
+    logger.warning("OPENAI_API_KEY not found in environment variables. OpenAI features will be disabled.")
+    api_key = None
 
 admin_headers = {
     "Authorization": f"Bearer {admin_api_key}",
