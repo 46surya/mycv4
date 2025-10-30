@@ -57,8 +57,31 @@ export const proxyToMiddleware: RequestHandler = async (req, res, next) => {
       signal: AbortSignal.timeout(SERVICES.pmiddleware.timeout),
     });
 
-    const data = await response.json();
-    res.status(response.status).json(data);
+    // Handle different response types
+    if (response.status === 204 || response.headers.get("content-length") === "0") {
+      // No content - 204 or empty response
+      return res.status(response.status).send();
+    }
+
+    const contentType = response.headers.get("content-type");
+    if (contentType?.includes("application/json")) {
+      // JSON response
+      const data = await response.json();
+      res.status(response.status).json(data);
+    } else {
+      // Non-JSON response (text, binary, files, etc.)
+      // Use arrayBuffer to preserve binary content without corruption
+      const buffer = Buffer.from(await response.arrayBuffer());
+      
+      // Copy relevant headers from upstream response
+      if (contentType) res.setHeader("Content-Type", contentType);
+      const contentLength = response.headers.get("content-length");
+      if (contentLength) res.setHeader("Content-Length", contentLength);
+      const contentDisposition = response.headers.get("content-disposition");
+      if (contentDisposition) res.setHeader("Content-Disposition", contentDisposition);
+      
+      res.status(response.status).send(buffer);
+    }
   } catch (error: any) {
     console.error("[API Gateway] pmiddleware proxy error:", error);
     res.status(500).json({
@@ -98,8 +121,31 @@ export const proxyToAgents: RequestHandler = async (req, res, next) => {
       signal: AbortSignal.timeout(SERVICES.pagents.timeout),
     });
 
-    const data = await response.json();
-    res.status(response.status).json(data);
+    // Handle different response types
+    if (response.status === 204 || response.headers.get("content-length") === "0") {
+      // No content - 204 or empty response
+      return res.status(response.status).send();
+    }
+
+    const contentType = response.headers.get("content-type");
+    if (contentType?.includes("application/json")) {
+      // JSON response
+      const data = await response.json();
+      res.status(response.status).json(data);
+    } else {
+      // Non-JSON response (text, binary, files, etc.)
+      // Use arrayBuffer to preserve binary content without corruption
+      const buffer = Buffer.from(await response.arrayBuffer());
+      
+      // Copy relevant headers from upstream response
+      if (contentType) res.setHeader("Content-Type", contentType);
+      const contentLength = response.headers.get("content-length");
+      if (contentLength) res.setHeader("Content-Length", contentLength);
+      const contentDisposition = response.headers.get("content-disposition");
+      if (contentDisposition) res.setHeader("Content-Disposition", contentDisposition);
+      
+      res.status(response.status).send(buffer);
+    }
   } catch (error: any) {
     console.error("[API Gateway] pagents proxy error:", error);
     res.status(500).json({
