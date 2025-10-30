@@ -14,6 +14,7 @@ import {
   LogOut,
   UserCheck,
   Sparkles,
+  Server,
 } from "lucide-react";
 import {
   Sidebar,
@@ -56,6 +57,14 @@ const catalogItems = [
     title: "Tools & APIs",
     url: "/catalog/tools",
     icon: Wrench,
+  },
+];
+
+const systemItems = [
+  {
+    title: "Services Status",
+    url: "/services/status",
+    icon: Server,
   },
 ];
 
@@ -145,6 +154,24 @@ export function AppSidebar() {
           <SidebarGroupContent>
             <SidebarMenu>
               {catalogItems.map((item) => (
+                <SidebarMenuItem key={item.title}>
+                  <SidebarMenuButton asChild isActive={location === item.url}>
+                    <Link href={item.url} data-testid={`link-${item.title.toLowerCase().replace(/\s+/g, '-')}`}>
+                      <item.icon className="h-4 w-4" />
+                      <span>{item.title}</span>
+                    </Link>
+                  </SidebarMenuButton>
+                </SidebarMenuItem>
+              ))}
+            </SidebarMenu>
+          </SidebarGroupContent>
+        </SidebarGroup>
+
+        <SidebarGroup>
+          <SidebarGroupLabel>System</SidebarGroupLabel>
+          <SidebarGroupContent>
+            <SidebarMenu>
+              {systemItems.map((item) => (
                 <SidebarMenuItem key={item.title}>
                   <SidebarMenuButton asChild isActive={location === item.url}>
                     <Link href={item.url} data-testid={`link-${item.title.toLowerCase().replace(/\s+/g, '-')}`}>

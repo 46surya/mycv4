@@ -15,6 +15,7 @@ import {
   insertKnowledgeDocumentSchema,
 } from "@shared/schema";
 import { requirePermission } from "./rbac";
+import { proxyToMiddleware, proxyToAgents, getServicesStatus } from "./api-gateway";
 
 export async function registerRoutes(app: Express): Promise<Server> {
   // Setup Replit Auth - blueprint:javascript_log_in_with_replit
@@ -667,6 +668,21 @@ export async function registerRoutes(app: Express): Promise<Server> {
       res.status(500).json({ error: "Failed to fetch stats" });
     }
   });
+
+  // ===================================================================
+  // MICROSERVICES API GATEWAY ROUTES
+  // ===================================================================
+  
+  // Service status endpoint
+  app.get("/api/services/status", isAuthenticated, getServicesStatus);
+
+  // Proxy to pmiddleware (Python FastAPI) - Advanced RBAC, Tenant Management
+  // Routes: /api/middleware/*
+  app.use("/api/middleware", isAuthenticated, proxyToMiddleware);
+
+  // Proxy to pagents (Python AI Agents) - Advanced AI Agent Orchestration
+  // Routes: /api/agents-service/*
+  app.use("/api/agents-service", isAuthenticated, proxyToAgents);
 
   const httpServer = createServer(app);
 
