@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>WebSocket Chat</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+        }
+        #messages {
+            border: 1px solid #ccc;
+            height: 400px;
+            overflow-y: scroll;
+            padding: 10px;
+            margin-bottom: 10px;
+            background: #f9f9f9;
+        }
+        .message {
+            margin: 5px 0;
+            padding: 5px;
+        }
+        .system {
+            color: #666;
+            font-style: italic;
+        }
+        .user-message {
+            background: #e3f2fd;
+            padding: 8px;
+            border-radius: 4px;
+        }
+        #messageInput {
+            width: 70%;
+            padding: 10px;
+        }
+        #sendButton {
+            width: 25%;
+            padding: 10px;
+            background: #2196F3;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+        #sendButton:hover {
+            background: #1976D2;
+        }
+        .typing {
+            color: #999;
+            font-size: 12px;
+            font-style: italic;
+        }
+        #userList {
+            margin-top: 20px;
+            padding: 10px;
+            background: #f0f0f0;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+    <h1>WebSocket Chat</h1>
+    
+    <div id="connectionStatus" style="margin-bottom: 10px;">
+        <strong>Status:</strong> <span id="status">Disconnected</span>
+    </div>
+    
+    <div id="userList">
+        <strong>Users in room:</strong> <span id="users">-</span>
+    </div>
+    
+    <div id="messages"></div>
+    
+    <div id="typingIndicator" class="typing"></div>
+    
+    <div>
+        <input type="text" id="messageInput" placeholder="Type a message..." />
+        <button id="sendButton">Send</button>
+    </div>
+
+    <script>
+        // Get room and username from URL or prompt
+        const urlParams = new URLSearchParams(window.location.search);
+        const room = urlParams.get('room') || 'general';
+        const username = urlParams.get('username') || prompt('Enter your username:') || 'Anonymous';
+        
+        // WebSocket connection
+        const ws = new WebSocket(`ws://localhost:8000/ws/${room}?username=${encodeURIComponent(username)}`);
+        
+        const messagesDiv = document.getElementById('messages');
+        const messageInput = document.getElementById('messageInput');
+        const sendButton = document.getElementById('sendButton');
+        const statusSpan = document.getElementById('status');
+        const usersSpan = document.getElementById('users');
+        const typingDiv = document.getElementById('typingIndicator');
+        
+        let typingTimeout;
+        
+        // Connection opened
+        ws.onopen = () => {
+            statusSpan.textContent = 'Connected';
+            statusSpan.style.color = 'green';
+            addSystemMessage('Connected to chat room: ' + room);
+            
+            // Request user list
+            ws.send(JSON.stringify({type: 'get_users'}));
+        };
+        
+        // Listen for messages
+        ws.onmessage = (event) => {
+            const data = JSON.parse(event.data);
+            
+            switch(data.type) {
+                case 'message':
+                    addUserMessage(data.username, data.content, data.timestamp);
+                    break;
+                
+                case 'user_joined':
+                    addSystemMessage(`${data.username} joined the room`);
+                    requestUserList();
+                    break;
+                
+                case 'user_left':
+                    addSystemMessage(`${data.username} left the room`);
+                    requestUserList();
+                    break;
+                
+                case 'typing':
+                    showTyping(data.username);
+                    break;
+                
+                case 'user_list':
+                    updateUserList(data.users);
+                    break;
+            }
+        };
+        
+        // Connection closed
+        ws.onclose = () => {
+            statusSpan.textContent = 'Disconnected';
+            statusSpan.style.color = 'red';
+            addSystemMessage('Disconnected from server');
+        };
+        
+        // Connection error
+        ws.onerror = (error) => {
+            console.error('WebSocket error:', error);
+            addSystemMessage('Connection error');
+        };
+        
+        // Send message
+        function sendMessage() {
+            const message = messageInput.value.trim();
+            if (message && ws.readyState === WebSocket.OPEN) {
+                ws.send(JSON.stringify({
+                    type: 'message',
+                    content: message
+                }));
+                messageInput.value = '';
+            }
+        }
+        
+        // Send typing indicator
+        function sendTyping() {
+            if (ws.readyState === WebSocket.OPEN) {
+                ws.send(JSON.stringify({type: 'typing'}));
+            }
+        }
+        
+        // Request user list
+        function requestUserList() {
+            if (ws.readyState === WebSocket.OPEN) {
+                ws.send(JSON.stringify({type: 'get_users'}));
+            }
+        }
+        
+        // Add system message to chat
+        function addSystemMessage(message) {
+            const div = document.createElement('div');
+            div.className = 'message system';
+            div.textContent = message;
+            messagesDiv.appendChild(div);
+            messagesDiv.scrollTop = messagesDiv.scrollHeight;
+        }
+        
+        // Add user message to chat
+        function addUserMessage(username, content, timestamp) {
+            const div = document.createElement('div');
+            div.className = 'message user-message';
+            
+            const time = new Date(timestamp).toLocaleTimeString();
+            div.innerHTML = `<strong>${username}</strong> <span style="color: #999; font-size: 12px;">${time}</span><br>${content}`;
+            
+            messagesDiv.appendChild(div);
+            messagesDiv.scrollTop = messagesDiv.scrollHeight;
+        }
+        
+        // Show typing indicator
+        function showTyping(username) {
+            typingDiv.textContent = `${username} is typing...`;
+            
+            clearTimeout(typingTimeout);
+            typingTimeout = setTimeout(() => {
+                typingDiv.textContent = '';
+            }, 2000);
+        }
+        
+        // Update user list
+        function updateUserList(users) {
+            usersSpan.textContent = users.join(', ');
+        }
+        
+        // Event listeners
+        sendButton.onclick = sendMessage;
+        
+        messageInput.onkeypress = (e) => {
+            if (e.key === 'Enter') {
+                sendMessage();
+            } else {
+                sendTyping();
+            }
+        };
+        
+        // Request user list every 30 seconds
+        setInterval(requestUserList, 30000);
+    </script>
+</body>
+</html>
