@@ -6,7 +6,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { LineChart, Line, BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Legend } from "recharts";
 import type { FinancialRecord, Trace } from "@shared/schema";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { DollarSign, Activity, TrendingUp, Users } from "lucide-react";
+import { DollarSign, Activity, TrendingUp, Users, PiggyBank, Clock } from "lucide-react";
 
 interface Stats {
   totalSpend: number;
@@ -19,6 +19,9 @@ interface Stats {
   activeWorkflows: number;
   successRate: string;
   totalConversations: number;
+  totalHoursSaved?: number;
+  costSavings?: number;
+  roi?: string;
 }
 
 export default function FinOpsPage() {
@@ -108,7 +111,7 @@ export default function FinOpsPage() {
         <p className="text-sm text-muted-foreground">Financial operations and cost tracking</p>
       </div>
 
-      <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4">
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
         <MetricCard
           title="Total Spend"
           value={`$${(stats?.totalSpend || 0).toFixed(2)}`}
@@ -116,6 +119,23 @@ export default function FinOpsPage() {
           description="vs last month"
           icon={<DollarSign className="h-4 w-4" />}
         />
+        <MetricCard
+          title="Cost Savings"
+          value={`$${(stats?.costSavings || 0).toLocaleString()}`}
+          trend={{ value: Number(stats?.roi || 0), isPositive: true }}
+          description={`${stats?.roi || 0}% ROI`}
+          icon={<PiggyBank className="h-4 w-4 text-green-600" />}
+        />
+        <MetricCard
+          title="Hours Saved"
+          value={(stats?.totalHoursSaved || 0).toLocaleString()}
+          trend={{ value: 15.3, isPositive: true }}
+          description="by AI agents"
+          icon={<Clock className="h-4 w-4 text-blue-600" />}
+        />
+      </div>
+
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3 mt-4">
         <MetricCard
           title="Total Requests"
           value={(stats?.totalRequests || 0).toLocaleString()}
@@ -125,7 +145,7 @@ export default function FinOpsPage() {
         />
         <MetricCard
           title="Avg Cost"
-          value={`$${(stats?.avgCost || 0).toFixed(4)}`}
+          value={`$${typeof stats?.avgCost === 'number' ? stats.avgCost.toFixed(4) : stats?.avgCost || '0.0000'}`}
           trend={{ value: 3.1, isPositive: false }}
           description="vs last month"
           icon={<TrendingUp className="h-4 w-4" />}

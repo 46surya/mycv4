@@ -265,6 +265,8 @@ export class MemStorage implements IStorage {
         profileImageUrl: null,
         role: "Admin",
         status: "Active",
+        approvedBy: "system",
+        approvedAt: new Date(),
         createdAt: new Date(),
         updatedAt: new Date(),
       },
@@ -276,6 +278,8 @@ export class MemStorage implements IStorage {
         profileImageUrl: null,
         role: "Engineer",
         status: "Active",
+        approvedBy: "system",
+        approvedAt: new Date(),
         createdAt: new Date(),
         updatedAt: new Date(),
       },
@@ -287,6 +291,8 @@ export class MemStorage implements IStorage {
         profileImageUrl: null,
         role: "Viewer",
         status: "Active",
+        approvedBy: "system",
+        approvedAt: new Date(),
         createdAt: new Date(),
         updatedAt: new Date(),
       },
@@ -540,6 +546,62 @@ export class MemStorage implements IStorage {
     defaultSecurityPolicies.forEach(policy => this.securityPolicies.set(policy.id, policy));
     defaultSecurityLogs.forEach(log => this.securityLogs.set(log.id, log));
     defaultKnowledgeDocuments.forEach(doc => this.knowledgeDocuments.set(doc.id, doc));
+
+    // Seed agent health status data
+    defaultAgents.forEach(agent => {
+      const healthStatus = {
+        id: this.nextId.agentHealthStatus++,
+        agentId: agent.id,
+        status: agent.status === 'active' || agent.status === 'success' ? 'healthy' : 'degraded',
+        uptime: Math.floor(Math.random() * 86400) + 3600,
+        lastHeartbeat: new Date(),
+        errorCount: agent.status === 'active' ? Math.floor(Math.random() * 3) : Math.floor(Math.random() * 10),
+        avgResponseTime: Math.floor(Math.random() * 500) + 100,
+        successRate: agent.status === 'active' ? 95 + Math.floor(Math.random() * 5) : 80 + Math.floor(Math.random() * 15),
+        metadata: null,
+        updatedAt: new Date(),
+      };
+      this.agentHealthStatus.set(healthStatus.id, healthStatus);
+    });
+
+    // Seed business KPIs data
+    const today = new Date().toISOString().split('T')[0];
+    const kpiData = [
+      {
+        id: this.nextId.businessKpi++,
+        date: today,
+        metricName: 'hours_saved',
+        metricValue: 150,
+        targetValue: 200,
+        agentId: null,
+        category: 'productivity',
+        description: 'Total hours saved by AI agents this month',
+        createdAt: new Date(),
+      },
+      {
+        id: this.nextId.businessKpi++,
+        date: today,
+        metricName: 'customer_satisfaction',
+        metricValue: 92,
+        targetValue: 95,
+        agentId: null,
+        category: 'satisfaction',
+        description: 'Customer satisfaction score (0-100)',
+        createdAt: new Date(),
+      },
+      {
+        id: this.nextId.businessKpi++,
+        date: today,
+        metricName: 'tasks_automated',
+        metricValue: 450,
+        targetValue: 500,
+        agentId: null,
+        category: 'efficiency',
+        description: 'Number of tasks automated',
+        createdAt: new Date(),
+      },
+    ];
+    kpiData.forEach(kpi => this.businessKpis.set(kpi.id, kpi));
   }
 
   private ensureSuperUser() {
@@ -900,8 +962,12 @@ export class MemStorage implements IStorage {
 
   async createKnowledgeDocument(insertDoc: InsertKnowledgeDocument): Promise<KnowledgeDocument> {
     const doc: KnowledgeDocument = {
-      ...insertDoc,
       id: this.nextId.knowledgeDocument++,
+      title: insertDoc.title,
+      content: insertDoc.content,
+      fileType: insertDoc.fileType,
+      fileSize: insertDoc.fileSize,
+      uploadedBy: insertDoc.uploadedBy,
       tags: insertDoc.tags || [],
       createdAt: new Date(),
     };
@@ -931,7 +997,15 @@ export class MemStorage implements IStorage {
     const id = this.nextId.auditLog++;
     const newLog: AuditLog = {
       id,
-      ...log,
+      userId: log.userId,
+      userName: log.userName || null,
+      action: log.action,
+      resource: log.resource,
+      resourceId: log.resourceId || null,
+      details: log.details || null,
+      ipAddress: log.ipAddress || null,
+      userAgent: log.userAgent || null,
+      status: log.status || 'success',
       timestamp: new Date(),
     };
     this.auditLogs.set(id, newLog);
@@ -990,8 +1064,12 @@ export class MemStorage implements IStorage {
     const id = this.nextId.businessKpi++;
     const newKpi: BusinessKpi = {
       id,
-      ...kpi,
+      date: kpi.date,
+      metricName: kpi.metricName,
+      metricValue: kpi.metricValue,
       targetValue: kpi.targetValue || null,
+      agentId: kpi.agentId || null,
+      category: kpi.category,
       description: kpi.description || null,
       createdAt: new Date(),
     };

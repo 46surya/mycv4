@@ -13,9 +13,14 @@ import {
   insertSecurityPolicySchema,
   insertSecurityLogSchema,
   insertKnowledgeDocumentSchema,
+  insertAuditLogSchema,
+  insertAgentHealthStatusSchema,
+  insertBusinessKpiSchema,
+  insertComplianceReportSchema,
 } from "@shared/schema";
 import { requirePermission } from "./rbac";
 import { proxyToMiddleware, proxyToAgents, getServicesStatus } from "./api-gateway";
+import { logAuditEvent, AuditActions, AuditResources } from "./audit-logger";
 
 export async function registerRoutes(app: Express): Promise<Server> {
   // Setup Replit Auth - blueprint:javascript_log_in_with_replit
@@ -626,6 +631,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const traces = await storage.getTraces();
       const workflows = await storage.getWorkflows();
       const financialRecords = await storage.getFinancialRecords();
+      const kpis = await storage.getBusinessKpis();
 
       // Calculate real metrics from stored data (all costs are in cents in DB)
       const totalSpend = financialRecords.reduce((sum, record) => sum + (record.spend || 0), 0);
@@ -652,10 +658,17 @@ export async function registerRoutes(app: Express): Promise<Server> {
       // Count unique sessions for conversations
       const uniqueSessions = new Set(traces.map(t => t.sessionId).filter(Boolean)).size;
 
+      // ROI Calculations - Calculate cost savings
+      const hoursSavedKpis = kpis.filter(k => k.metricName === 'hours_saved');
+      const totalHoursSaved = hoursSavedKpis.reduce((sum, kpi) => sum + kpi.metricValue, 0);
+      const avgHourlyRate = 50; // $50/hour average
+      const costSavings = totalHoursSaved * avgHourlyRate;
+
       res.json({
         totalSpend: totalSpend / 100, // Convert cents to dollars for response
         totalRequests,
         totalTokens,
+        avgCost: avgCostPerRequest,
         avgCostPerRequest,
         activeAgents,
         totalAgents: agents.length,
@@ -663,9 +676,114 @@ export async function registerRoutes(app: Express): Promise<Server> {
         activeWorkflows,
         successRate,
         totalConversations: uniqueSessions,
+        totalHoursSaved,
+        costSavings,
+        roi: totalSpend > 0 ? ((costSavings / (totalSpend / 100)) * 100).toFixed(1) : "0.0",
       });
     } catch (error) {
       res.status(500).json({ error: "Failed to fetch stats" });
+    }
+  });
+
+  // ===================================================================
+  // AUDIT LOGS API
+  // ===================================================================
+  
+  // SECURITY: Audit logs are read-only for compliance admins
+  app.get("/api/audit-logs", isAuthenticated, requirePermission("VIEW_SECURITY"), async (req, res) => {
+    try {
+      const { userId, action, resource } = req.query;
+      const logs = await storage.getAuditLogs({
+        userId: userId as string,
+        action: action as string,
+        resource: resource as string,
+      });
+      res.json(logs);
+    } catch (error) {
+      res.status(500).json({ error: "Failed to fetch audit logs" });
+    }
+  });
+
+  // SECURITY: Audit log creation is INTERNAL ONLY - not exposed to clients
+  // This endpoint is disabled for security. Audit logs are created server-side only.
+  // To create audit logs, use the internal createAuditLog() function from server code.
+
+  // ===================================================================
+  // AGENT HEALTH STATUS API
+  // ===================================================================
+
+  app.get("/api/agent-health-status", isAuthenticated, async (req, res) => {
+    try {
+      const agentId = req.query.agentId ? parseInt(req.query.agentId as string) : undefined;
+      const statuses = await storage.getAgentHealthStatus(agentId);
+      res.json(statuses);
+    } catch (error) {
+      res.status(500).json({ error: "Failed to fetch agent health status" });
+    }
+  });
+
+  app.put("/api/agent-health-status/:agentId", isAuthenticated, async (req, res) => {
+    try {
+      const agentId = parseInt(req.params.agentId);
+      const validatedData = insertAgentHealthStatusSchema.parse(req.body);
+      const status = await storage.updateAgentHealthStatus(agentId, validatedData);
+      if (!status) {
+        return res.status(404).json({ error: "Agent not found" });
+      }
+      res.json(status);
+    } catch (error) {
+      res.status(400).json({ error: "Invalid health status data" });
+    }
+  });
+
+  // ===================================================================
+  // BUSINESS KPIs API
+  // ===================================================================
+
+  app.get("/api/business-kpis", isAuthenticated, async (req, res) => {
+    try {
+      const { category, date } = req.query;
+      const kpis = await storage.getBusinessKpis({
+        category: category as string,
+        date: date as string,
+      });
+      res.json(kpis);
+    } catch (error) {
+      res.status(500).json({ error: "Failed to fetch business KPIs" });
+    }
+  });
+
+  app.post("/api/business-kpis", isAuthenticated, requirePermission("MANAGE_AGENTS"), async (req, res) => {
+    try {
+      const validatedData = insertBusinessKpiSchema.parse(req.body);
+      const kpi = await storage.createBusinessKpi(validatedData);
+      res.status(201).json(kpi);
+    } catch (error) {
+      res.status(400).json({ error: "Invalid business KPI data" });
+    }
+  });
+
+  // ===================================================================
+  // COMPLIANCE REPORTS API
+  // ===================================================================
+
+  app.get("/api/compliance-reports", isAuthenticated, requirePermission("VIEW_SECURITY"), async (req, res) => {
+    try {
+      const type = req.query.type as string;
+      const reports = await storage.getComplianceReports(type);
+      res.json(reports);
+    } catch (error) {
+      res.status(500).json({ error: "Failed to fetch compliance reports" });
+    }
+  });
+
+  app.post("/api/compliance-reports", isAuthenticated, requirePermission("MANAGE_SECURITY"), async (req, res) => {
+    try {
+      const validatedData = insertComplianceReportSchema.parse(req.body);
+      const report = await storage.createComplianceReport(validatedData);
+      res.status(201).json(report);
+    } catch (error) {
+      res.status(400).json({ error: "Invalid compliance report data" });
     }
   });
 

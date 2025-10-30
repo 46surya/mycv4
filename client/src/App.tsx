@@ -21,6 +21,7 @@ import AdminUsersPage from "@/pages/admin-users";
 import AdminPendingUsersPage from "@/pages/admin-pending-users";
 import AdminSecurityPage from "@/pages/admin-security";
 import AdminKnowledgePage from "@/pages/admin-knowledge";
+import CompliancePage from "@/pages/compliance";
 import StudioPage from "@/pages/studio";
 import ProfilePage from "@/pages/profile";
 import PendingApprovalPage from "@/pages/pending-approval";
@@ -50,6 +51,7 @@ function Router() {
       <Route path="/admin/users" component={AdminUsersPage} />
       <Route path="/admin/pending-users" component={AdminPendingUsersPage} />
       <Route path="/admin/security" component={AdminSecurityPage} />
+      <Route path="/compliance" component={CompliancePage} />
       <Route path="/admin/knowledge" component={AdminKnowledgePage} />
       <Route path="/studio" component={StudioPage} />
       <Route path="/profile" component={ProfilePage} />

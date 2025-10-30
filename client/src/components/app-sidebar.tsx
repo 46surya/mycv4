@@ -71,6 +71,11 @@ const adminItems = [
     icon: Shield,
   },
   {
+    title: "Compliance Hub",
+    url: "/compliance",
+    icon: Shield,
+  },
+  {
     title: "Knowledge Base",
     url: "/admin/knowledge",
     icon: BookOpen,
