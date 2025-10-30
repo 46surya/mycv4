@@ -80,17 +80,40 @@ PAGENTS_ENABLED=true
 PAGENTS_URL=http://localhost:8001
 ```
 
-### Service 3: pui (React UI Components)
+### Service 3: pui (React UI Library)
 **Repository**: https://github.com/46surya/pui
 
-**Capabilities**:
-- Additional React UI components with Carbon Design System principles
-- Monaco code editor integration
-- Real-time collaboration via Socket.io
-- Bootstrap-based styling
-- Redux state management
+**Available Components & Features**:
+- **Monaco Code Editor** - Professional code editing experience
+  - Syntax highlighting for multiple languages
+  - IntelliSense and autocomplete
+  - Theme customization support
+  - Integration: `@monaco-editor/react`, `monaco-themes`
 
-**Note**: Core UI components can be selectively integrated into MYC-X frontend as needed.
+- **Real-time Collaboration** - Live updates across users
+  - Socket.io client integration
+  - Real-time state synchronization
+  - Multi-user collaboration features
+
+- **Voice Features** - Speech recognition capabilities
+  - React Speech Recognition integration
+  - Voice-to-text functionality
+  - Voice command support
+
+- **Additional UI Components**:
+  - Bootstrap 5 integration with `bootstrap-icons`
+  - React Router DOM for routing
+  - React Code Blocks for displaying code snippets
+  - Lucide React icons (already integrated in MYC-X)
+
+**Integration Status**: 
+- MYC-X already has comprehensive UI with Shadcn components
+- pui features can be selectively added when needed:
+  - **Monaco Editor** - Could enhance Studio page with code editing
+  - **Socket.io** - Could enable real-time multi-user collaboration
+  - **Speech Recognition** - Could add voice commands to "Let's Do It" page
+
+**Note**: Most core UI functionality is already covered by MYC-X's Shadcn UI + Tailwind stack. Integrate pui features only for specific advanced capabilities.
 
 ---
 

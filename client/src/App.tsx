@@ -24,7 +24,6 @@ import AdminKnowledgePage from "@/pages/admin-knowledge";
 import StudioPage from "@/pages/studio";
 import ProfilePage from "@/pages/profile";
 import PendingApprovalPage from "@/pages/pending-approval";
-import ServicesStatusPage from "@/pages/services-status";
 import NotFound from "@/pages/not-found";
 
 function Router() {
@@ -54,7 +53,6 @@ function Router() {
       <Route path="/admin/knowledge" component={AdminKnowledgePage} />
       <Route path="/studio" component={StudioPage} />
       <Route path="/profile" component={ProfilePage} />
-      <Route path="/services/status" component={ServicesStatusPage} />
       <Route component={NotFound} />
     </Switch>
   );
