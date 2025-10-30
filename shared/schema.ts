@@ -211,3 +211,90 @@ export const insertKnowledgeDocumentSchema = createInsertSchema(knowledgeDocumen
 
 export type InsertKnowledgeDocument = z.infer<typeof insertKnowledgeDocumentSchema>;
 export type KnowledgeDocument = typeof knowledgeDocuments.$inferSelect;
+
+// Audit Logs table for compliance tracking
+export const auditLogs = pgTable("audit_logs", {
+  id: serial("id").primaryKey(),
+  userId: text("user_id").notNull(),
+  userName: text("user_name"),
+  action: text("action").notNull(),
+  resource: text("resource").notNull(),
+  resourceId: text("resource_id"),
+  details: jsonb("details"),
+  ipAddress: text("ip_address"),
+  userAgent: text("user_agent"),
+  status: text("status").notNull().default("success"), // success, failure
+  timestamp: timestamp("timestamp").defaultNow().notNull(),
+});
+
+export const insertAuditLogSchema = createInsertSchema(auditLogs).omit({
+  id: true,
+  timestamp: true,
+});
+
+export type InsertAuditLog = z.infer<typeof insertAuditLogSchema>;
+export type AuditLog = typeof auditLogs.$inferSelect;
+
+// Agent Health Status tracking
+export const agentHealthStatus = pgTable("agent_health_status", {
+  id: serial("id").primaryKey(),
+  agentId: integer("agent_id").notNull(),
+  status: text("status").notNull(), // healthy, degraded, down
+  uptime: integer("uptime").notNull().default(0), // in seconds
+  lastHeartbeat: timestamp("last_heartbeat").defaultNow().notNull(),
+  errorCount: integer("error_count").notNull().default(0),
+  avgResponseTime: integer("avg_response_time").notNull().default(0), // in ms
+  successRate: integer("success_rate").notNull().default(100), // percentage
+  metadata: jsonb("metadata"),
+  updatedAt: timestamp("updated_at").defaultNow().notNull(),
+});
+
+export const insertAgentHealthStatusSchema = createInsertSchema(agentHealthStatus).omit({
+  id: true,
+  updatedAt: true,
+});
+
+export type InsertAgentHealthStatus = z.infer<typeof insertAgentHealthStatusSchema>;
+export type AgentHealthStatus = typeof agentHealthStatus.$inferSelect;
+
+// Business KPIs table for ROI tracking
+export const businessKpis = pgTable("business_kpis", {
+  id: serial("id").primaryKey(),
+  date: text("date").notNull(),
+  metricName: text("metric_name").notNull(), // hours_saved, customer_satisfaction, revenue_impact, etc.
+  metricValue: integer("metric_value").notNull(),
+  targetValue: integer("target_value"),
+  agentId: integer("agent_id"),
+  category: text("category").notNull(), // productivity, satisfaction, efficiency, revenue
+  description: text("description"),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+});
+
+export const insertBusinessKpiSchema = createInsertSchema(businessKpis).omit({
+  id: true,
+  createdAt: true,
+});
+
+export type InsertBusinessKpi = z.infer<typeof insertBusinessKpiSchema>;
+export type BusinessKpi = typeof businessKpis.$inferSelect;
+
+// Compliance Reports table
+export const complianceReports = pgTable("compliance_reports", {
+  id: serial("id").primaryKey(),
+  reportType: text("report_type").notNull(), // soc2, iso27001, gdpr, hipaa
+  generatedBy: text("generated_by").notNull(),
+  startDate: text("start_date").notNull(),
+  endDate: text("end_date").notNull(),
+  status: text("status").notNull(), // passed, failed, warning
+  findings: jsonb("findings"),
+  recommendations: text("recommendations"),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+});
+
+export const insertComplianceReportSchema = createInsertSchema(complianceReports).omit({
+  id: true,
+  createdAt: true,
+});
+
+export type InsertComplianceReport = z.infer<typeof insertComplianceReportSchema>;
+export type ComplianceReport = typeof complianceReports.$inferSelect;

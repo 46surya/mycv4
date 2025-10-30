@@ -19,6 +19,14 @@ import {
   type InsertSecurityLog,
   type KnowledgeDocument,
   type InsertKnowledgeDocument,
+  type AuditLog,
+  type InsertAuditLog,
+  type AgentHealthStatus,
+  type InsertAgentHealthStatus,
+  type BusinessKpi,
+  type InsertBusinessKpi,
+  type ComplianceReport,
+  type InsertComplianceReport,
 } from "@shared/schema";
 
 export interface IStorage {
@@ -74,6 +82,18 @@ export interface IStorage {
   getKnowledgeDocuments(search?: string): Promise<KnowledgeDocument[]>;
   createKnowledgeDocument(doc: InsertKnowledgeDocument): Promise<KnowledgeDocument>;
   deleteKnowledgeDocument(id: number): Promise<boolean>;
+
+  getAuditLogs(filters?: { userId?: string; action?: string; resource?: string }): Promise<AuditLog[]>;
+  createAuditLog(log: InsertAuditLog): Promise<AuditLog>;
+
+  getAgentHealthStatus(agentId?: number): Promise<AgentHealthStatus[]>;
+  updateAgentHealthStatus(agentId: number, status: Partial<InsertAgentHealthStatus>): Promise<AgentHealthStatus | undefined>;
+
+  getBusinessKpis(filters?: { category?: string; date?: string }): Promise<BusinessKpi[]>;
+  createBusinessKpi(kpi: InsertBusinessKpi): Promise<BusinessKpi>;
+
+  getComplianceReports(type?: string): Promise<ComplianceReport[]>;
+  createComplianceReport(report: InsertComplianceReport): Promise<ComplianceReport>;
 }
 
 export class MemStorage implements IStorage {
@@ -87,6 +107,10 @@ export class MemStorage implements IStorage {
   private securityPolicies: Map<number, SecurityPolicy> = new Map();
   private securityLogs: Map<number, SecurityLog> = new Map();
   private knowledgeDocuments: Map<number, KnowledgeDocument> = new Map();
+  private auditLogs: Map<number, AuditLog> = new Map();
+  private agentHealthStatus: Map<number, AgentHealthStatus> = new Map();
+  private businessKpis: Map<number, BusinessKpi> = new Map();
+  private complianceReports: Map<number, ComplianceReport> = new Map();
   private nextId = {
     agent: 1,
     tool: 1,
@@ -97,6 +121,10 @@ export class MemStorage implements IStorage {
     securityPolicy: 1,
     securityLog: 1,
     knowledgeDocument: 1,
+    auditLog: 1,
+    agentHealthStatus: 1,
+    businessKpi: 1,
+    complianceReport: 1,
   };
 
   constructor() {
@@ -883,6 +911,113 @@ export class MemStorage implements IStorage {
 
   async deleteKnowledgeDocument(id: number): Promise<boolean> {
     return this.knowledgeDocuments.delete(id);
+  }
+
+  async getAuditLogs(filters?: { userId?: string; action?: string; resource?: string }): Promise<AuditLog[]> {
+    let logs = Array.from(this.auditLogs.values());
+    if (filters?.userId) {
+      logs = logs.filter(log => log.userId === filters.userId);
+    }
+    if (filters?.action) {
+      logs = logs.filter(log => log.action === filters.action);
+    }
+    if (filters?.resource) {
+      logs = logs.filter(log => log.resource === filters.resource);
+    }
+    return logs.sort((a, b) => b.timestamp.getTime() - a.timestamp.getTime());
+  }
+
+  async createAuditLog(log: InsertAuditLog): Promise<AuditLog> {
+    const id = this.nextId.auditLog++;
+    const newLog: AuditLog = {
+      id,
+      ...log,
+      timestamp: new Date(),
+    };
+    this.auditLogs.set(id, newLog);
+    return newLog;
+  }
+
+  async getAgentHealthStatus(agentId?: number): Promise<AgentHealthStatus[]> {
+    let statuses = Array.from(this.agentHealthStatus.values());
+    if (agentId) {
+      statuses = statuses.filter(status => status.agentId === agentId);
+    }
+    return statuses;
+  }
+
+  async updateAgentHealthStatus(agentId: number, statusUpdate: Partial<InsertAgentHealthStatus>): Promise<AgentHealthStatus | undefined> {
+    const existing = Array.from(this.agentHealthStatus.values()).find(s => s.agentId === agentId);
+    if (existing) {
+      const updated: AgentHealthStatus = {
+        ...existing,
+        ...statusUpdate,
+        agentId,
+        updatedAt: new Date(),
+      };
+      this.agentHealthStatus.set(existing.id, updated);
+      return updated;
+    }
+    const id = this.nextId.agentHealthStatus++;
+    const newStatus: AgentHealthStatus = {
+      id,
+      agentId,
+      status: statusUpdate.status || 'healthy',
+      uptime: statusUpdate.uptime || 0,
+      lastHeartbeat: statusUpdate.lastHeartbeat || new Date(),
+      errorCount: statusUpdate.errorCount || 0,
+      avgResponseTime: statusUpdate.avgResponseTime || 0,
+      successRate: statusUpdate.successRate || 100,
+      metadata: statusUpdate.metadata || null,
+      updatedAt: new Date(),
+    };
+    this.agentHealthStatus.set(id, newStatus);
+    return newStatus;
+  }
+
+  async getBusinessKpis(filters?: { category?: string; date?: string }): Promise<BusinessKpi[]> {
+    let kpis = Array.from(this.businessKpis.values());
+    if (filters?.category) {
+      kpis = kpis.filter(kpi => kpi.category === filters.category);
+    }
+    if (filters?.date) {
+      kpis = kpis.filter(kpi => kpi.date === filters.date);
+    }
+    return kpis.sort((a, b) => b.createdAt.getTime() - a.createdAt.getTime());
+  }
+
+  async createBusinessKpi(kpi: InsertBusinessKpi): Promise<BusinessKpi> {
+    const id = this.nextId.businessKpi++;
+    const newKpi: BusinessKpi = {
+      id,
+      ...kpi,
+      targetValue: kpi.targetValue || null,
+      description: kpi.description || null,
+      createdAt: new Date(),
+    };
+    this.businessKpis.set(id, newKpi);
+    return newKpi;
+  }
+
+  async getComplianceReports(type?: string): Promise<ComplianceReport[]> {
+    let reports = Array.from(this.complianceReports.values());
+    if (type) {
+      reports = reports.filter(report => report.reportType === type);
+    }
+    return reports.sort((a, b) => b.createdAt.getTime() - a.createdAt.getTime());
+  }
+
+  async createComplianceReport(report: InsertComplianceReport): Promise<ComplianceReport> {
+    const id = this.nextId.complianceReport++;
+    const newReport: ComplianceReport = {
+      id,
+      ...report,
+      findings: report.findings || null,
+      recommendations: report.recommendations || null,
+      createdAt: new Date(),
+    };
+    this.complianceReports.set(id, newReport);
+    return newReport;
   }
 }
 

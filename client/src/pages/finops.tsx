@@ -8,6 +8,19 @@ import type { FinancialRecord, Trace } from "@shared/schema";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { DollarSign, Activity, TrendingUp, Users } from "lucide-react";
 
+interface Stats {
+  totalSpend: number;
+  totalRequests: number;
+  totalTokens: number;
+  avgCost: string | number;
+  activeAgents: number;
+  totalAgents: number;
+  avgLatency: number;
+  activeWorkflows: number;
+  successRate: string;
+  totalConversations: number;
+}
+
 export default function FinOpsPage() {
   const [searchQuery, setSearchQuery] = useState("");
   const [dateRangeFilter, setDateRangeFilter] = useState("30d");
@@ -22,7 +35,7 @@ export default function FinOpsPage() {
     queryKey: ["/api/traces"],
   });
 
-  const { data: stats } = useQuery({
+  const { data: stats } = useQuery<Stats>({
     queryKey: ["/api/stats"],
   });
 
