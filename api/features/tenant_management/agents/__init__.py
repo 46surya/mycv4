@@ -1,4 +1,0 @@
-"""
-Agent specifications management routes
-"""
-
